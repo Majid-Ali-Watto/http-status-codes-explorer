@@ -10,8 +10,8 @@
   },
   "dependencies": {
     "@vercel/speed-insights": "^1.1.0",
-    "jspdf": "^2.5.2",
-    "jspdf-autotable": "^3.8.4",
+    "jspdf": "4.2.1",
+    "jspdf-autotable": "5.0.9",
     "next": "15.5.29",
     "next-sitemap": "^4.2.3",
     "react": "^19.0.0",
