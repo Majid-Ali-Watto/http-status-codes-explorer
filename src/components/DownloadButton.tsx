@@ -1,11 +1,6 @@
-import Image from "next/image";
 import { StatusCodeDetails } from '@/types';
 
-interface CodeListProps {
-    filteredCode: StatusCodeDetails[];
-}
-
-export default function DownloadButton({ filteredCode }: CodeListProps) {
+export default function DownloadButton({ filteredCode }: { filteredCode: StatusCodeDetails[] }) {
     // Loaded on demand: jsPDF is heavy and only needed when the user downloads.
     const handleDownload = async () => {
         const { downloadPDFTable } = await import("@/utils/downloadPdf");
@@ -16,17 +11,15 @@ export default function DownloadButton({ filteredCode }: CodeListProps) {
         <button
             type="button"
             onClick={handleDownload}
-            className="p-1 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 hover:shadow-lg transition"
-            aria-label="Download HTTP Status Codes as PDF"
+            disabled={filteredCode.length === 0}
+            className="flex h-11 shrink-0 items-center gap-2 rounded-lg bg-blue-700 px-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50"
+            aria-label="Download the list as PDF"
+            title="Download the list as PDF"
         >
-            <Image
-                src="/download.png"
-                alt=""
-                width={30}
-                height={30}
-                className="cursor-pointer"
-                priority={false}
-            />
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 3v12m0 0-5-5m5 5 5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+            </svg>
+            PDF
         </button>
     );
 }

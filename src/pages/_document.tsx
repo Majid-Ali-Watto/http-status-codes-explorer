@@ -1,22 +1,23 @@
 // pages/_document.js
 import Document, { Html, Head, Main, NextScript } from 'next/document';
 
+// Runs before first paint so a dark-theme visitor never sees a white flash.
+const THEME_SCRIPT = `var t;try{t=localStorage.getItem('theme')}catch(e){}
+if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')`;
+
 class MyDocument extends Document {
   render() {
     return (
-      <Html lang="en">
+      <Html lang="en" suppressHydrationWarning>
         <Head>
-          <link rel="preconnect" href="https://fonts.googleapis.com" />
-          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-          <link
-            rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&display=swap"
-          />
           <meta name="google-site-verification" content="7fuQzUlrmv1KCo50jYkC4ePEGz17z9zIaeza4ZLHl_E" />
           <link rel="icon" href="/http-icon.png" />
+          <link rel="apple-touch-icon" href="/http-icon.png" />
+          <meta name="theme-color" content="#111827" />
         </Head>
 
         <body>
+          <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
           <Main />
           <NextScript />
         </body>

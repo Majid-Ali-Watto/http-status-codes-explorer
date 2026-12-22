@@ -9,11 +9,12 @@ interface SegmentedControlProps<T extends string | number> {
     options: readonly Option<T>[];
     value: T;
     onChange: (value: T) => void;
+    className?: string;
 }
 
-export default function SegmentedControl<T extends string | number>({ label, options, value, onChange }: SegmentedControlProps<T>) {
+export default function SegmentedControl<T extends string | number>({ label, options, value, onChange, className = '' }: SegmentedControlProps<T>) {
     return (
-        <div className="inline-flex" role="group" aria-label={label}>
+        <div className={`flex gap-1 rounded-lg bg-slate-200/70 p-1 dark:bg-slate-800 ${className}`} role="group" aria-label={label}>
             {options.map((option) => (
                 <button
                     key={option.value}
@@ -21,8 +22,8 @@ export default function SegmentedControl<T extends string | number>({ label, opt
                     title={option.title}
                     aria-pressed={value === option.value}
                     onClick={() => onChange(option.value)}
-                    className={`px-3 py-1 text-sm border border-gray-300 -ml-px first:ml-0 first:rounded-l last:rounded-r focus:outline-none focus:ring-2 focus:ring-blue-500 focus:z-10 ${
-                        value === option.value ? 'bg-gray-900 text-white' : 'bg-white text-gray-700 hover:bg-gray-100'
+                    className={`min-h-9 flex-1 whitespace-nowrap rounded-md px-1 text-sm font-medium sm:px-3 ${
+                        value === option.value ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-600 dark:text-white' : 'muted hover:text-slate-900 dark:hover:text-white'
                     }`}
                 >
                     {option.label}

@@ -1,18 +1,11 @@
-import React from 'react';
+import { AUTHOR, AUTHOR_LABEL } from '@/assets/site';
 
 export default function Footer() {
     return (
-        <div className="bg-gray-900 py-5">
-            <footer className="text-white font-bold flex flex-wrap items-center justify-center">
-                <a
-                    href="https://majidev.netlify.app/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-gray-400 transition-colors"
-                >
-                    Majid Ali - Full Stack Web Developer
-                </a>
-            </footer>
-        </div>
+        <footer className="mt-auto border-t border-slate-200 py-4 text-center text-sm dark:border-slate-800">
+            <a href={AUTHOR.url} target="_blank" rel="noopener noreferrer" className="muted inline-block rounded py-2 hover:underline">
+                {AUTHOR_LABEL}
+            </a>
+        </footer>
     );
 }

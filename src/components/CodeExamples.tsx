@@ -3,12 +3,12 @@ import { formatResponseHeaders } from '@/utils/formatHeaders';
 
 function Block({ label, children }: { label: string; children?: string }) {
     return (
-        <div className="mt-3">
-            <h4 className="text-sm font-semibold text-gray-700 mb-1">{label}</h4>
+        <div className="mt-3 min-w-0">
+            <p className="mb-1 text-sm font-semibold">{label}</p>
             {children ? (
-                <pre className="bg-gray-900 text-gray-100 text-xs rounded p-3 overflow-x-auto whitespace-pre-wrap break-words">{children}</pre>
+                <pre tabIndex={0} aria-label={label} className="overflow-x-auto whitespace-pre-wrap break-words rounded-lg bg-slate-900 p-3 font-mono text-xs leading-relaxed text-slate-100 dark:bg-black">{children}</pre>
             ) : (
-                <p className="text-xs text-gray-400 italic">None</p>
+                <p className="muted text-sm">None</p>
             )}
         </div>
     );
@@ -16,7 +16,7 @@ function Block({ label, children }: { label: string; children?: string }) {
 
 export default function CodeExamples({ code }: { code: StatusCodeDetails }) {
     return (
-        <div>
+        <div className="min-w-0">
             <Block label="Request payload">{code.payload}</Block>
             <Block label="Response headers">{formatResponseHeaders(code)}</Block>
             <Block label="Response body">{code.response}</Block>
