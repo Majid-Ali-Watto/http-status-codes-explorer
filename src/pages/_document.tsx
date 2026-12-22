@@ -12,8 +12,9 @@ class MyDocument extends Document {
         <Head>
           <meta name="google-site-verification" content="7fuQzUlrmv1KCo50jYkC4ePEGz17z9zIaeza4ZLHl_E" />
           <link rel="icon" href="/http-icon.png" />
-          <link rel="apple-touch-icon" href="/http-icon.png" />
-          <meta name="theme-color" content="#111827" />
+          <link rel="apple-touch-icon" href="/icon-maskable.png" />
+          <link rel="manifest" href="/manifest.webmanifest" />
+          <meta name="theme-color" content="#0f172a" />
         </Head>
 
         <body>

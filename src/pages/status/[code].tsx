@@ -6,6 +6,7 @@ import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import Seo from '@/components/Seo';
 import { CATEGORIES, categoryOf } from '@/assets/categories';
+import { COMPARISONS } from '@/assets/comparisons';
 import statusCodes from '@/assets/codes-list';
 import { AUTHOR, SITE_NAME, SITE_URL } from '@/assets/site';
 import { StatusCodeDetails } from '@/types';
@@ -87,6 +88,11 @@ export default function StatusCodePage({ code, related }: Props) {
                     <div className="card mt-6 p-4 sm:p-6">
                         <CodeDetails code={code} />
                     </div>
+                    {COMPARISONS.filter(({ codes }) => codes.includes(code.code)).map(({ codes }) => (
+                        <Link key={codes.join()} href={`/compare/${codes.join('-vs-')}`} prefetch={false} className="link mr-4 mt-3 inline-block py-2">
+                            Compare {codes.join(' vs ')}
+                        </Link>
+                    ))}
                     <h2 className="mt-8 text-xl font-bold">Sample request and response</h2>
                     <CodeExamples code={code} />
                     <h2 className="mt-10 text-xl font-bold">Other {category.id}xx codes</h2>

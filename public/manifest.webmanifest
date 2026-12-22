@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "HTTP Status Codes Explorer",
+  "short_name": "HTTP Codes",
+  "description": "HTTP status codes in simple English, with examples and fixes.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f172a",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/http-icon.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

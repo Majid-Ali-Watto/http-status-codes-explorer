@@ -10,6 +10,12 @@ import CodeExamples from './CodeExamples';
 
 const VIEWS = ['list', 'cards'] as const;
 const LAYOUTS = ['flat', 'sections'] as const;
+const SOURCES = [
+    { value: 'all', label: 'All', title: 'Official and unofficial' },
+    { value: 'official', label: 'Official' },
+    { value: 'unofficial', label: 'Unofficial', title: 'Used by one vendor or tool' },
+] as const;
+type Source = (typeof SOURCES)[number]['value'];
 
 type Category = 'all' | number;
 type Heading = 'h2' | 'h3';
@@ -25,11 +31,14 @@ interface CodeListProps {
     onQueryChange: (query: string) => void;
     category: Category;
     onCategoryChange: (category: Category) => void;
+    source: Source;
+    onSourceChange: (source: Source) => void;
 }
 
-export type { Category };
+export { SOURCES };
+export type { Category, Source };
 
-export default function CodeList({ filteredCode, query, onQueryChange, category, onCategoryChange }: CodeListProps) {
+export default function CodeList({ filteredCode, query, onQueryChange, category, onCategoryChange, source, onSourceChange }: CodeListProps) {
     const [view, setView] = usePersistedState('status-codes-view', 'list', VIEWS);
     const [layout, setLayout] = usePersistedState('status-codes-layout', 'flat', LAYOUTS);
 
@@ -59,6 +68,7 @@ export default function CodeList({ filteredCode, query, onQueryChange, category,
             <div className="my-4 flex flex-wrap items-center justify-between gap-3">
                 <p className="muted text-sm" role="status">{filteredCode.length} {filteredCode.length === 1 ? 'code' : 'codes'}</p>
                 <div className="flex flex-wrap gap-2">
+                    <SegmentedControl label="Filter by official status" options={SOURCES} value={source} onChange={onSourceChange} />
                     <SegmentedControl
                         label="Choose layout"
                         options={[{ value: 'flat', label: 'Flat' }, { value: 'sections', label: 'Sections', title: 'Group by category' }]}
@@ -76,7 +86,7 @@ export default function CodeList({ filteredCode, query, onQueryChange, category,
             {filteredCode.length === 0 ? (
                 <div className="card px-4 py-12 text-center">
                     <p>No status codes found. Try another number or word.</p>
-                    <button type="button" className="link mt-2 min-h-11 px-3" onClick={() => { onQueryChange(''); onCategoryChange('all'); }}>
+                    <button type="button" className="link mt-2 min-h-11 px-3" onClick={() => { onQueryChange(''); onCategoryChange('all'); onSourceChange('all'); }}>
                         Clear search and filter
                     </button>
                 </div>
